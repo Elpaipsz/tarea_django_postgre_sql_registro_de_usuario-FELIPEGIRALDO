@@ -5,7 +5,7 @@ from .models import Usuario
 def crear_usuario(request):
     if request.method == 'POST':
         nombre = request.POST.get('nombre_usuario')
-        if nombre:  # Validación básica
+        if nombre:
             Usuario.objects.create(nombre_usuario=nombre)
         return redirect('crear_usuario')
 

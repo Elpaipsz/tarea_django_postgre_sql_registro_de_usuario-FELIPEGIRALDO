@@ -1,70 +1,56 @@
 # Proyecto Django - Registro de Usuario con PostgreSQL
 
-Este proyecto implementa un sistema simple de registro de usuarios utilizando Django como framework web y PostgreSQL como base de datos.
+Sistema de registro de usuarios desarrollado con Django y PostgreSQL. Permite registrar nombres de usuario a través de un formulario web y almacenarlos en una base de datos PostgreSQL.
 
-## 📋 Descripción
+## Tecnologías
 
-El proyecto permite registrar nombres de usuario a través de un formulario web sencillo. Los datos se almacenan en una base de datos PostgreSQL.
+- Python 3.10+
+- Django 4.2+
+- PostgreSQL 12+
+- psycopg2-binary
 
-## 🛠️ Tecnologías Utilizadas
-
-- **Python 3.10+**
-- **Django 4.2+**
-- **PostgreSQL 12+**
-- **psycopg2-binary** (adaptador de Python para PostgreSQL)
-
-## 📦 Requisitos Previos
-
-Antes de ejecutar este proyecto, asegúrate de tener instalado:
+## Requisitos
 
 - Python 3.10 o superior
 - PostgreSQL 12 o superior
-- pip (gestor de paquetes de Python)
+- pip
 
-## 🚀 Instalación y Configuración
+## Instalación
 
-### 1. Clonar el Repositorio
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
 cd TU_REPOSITORIO
 ```
 
-### 2. Crear y Activar el Entorno Virtual
+### 2. Crear entorno virtual
 
-**Windows (PowerShell):**
+Windows (PowerShell):
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows (CMD):**
+Windows (CMD):
 ```cmd
 python -m venv venv
 venv\Scripts\activate.bat
 ```
 
-**Linux/macOS:**
+Linux/macOS:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Instalar Dependencias
+### 3. Instalar dependencias
 
 ```bash
 pip install -r requirements.txt
 ```
 
-O instalar manualmente:
-
-```bash
-pip install django psycopg2-binary
-```
-
 ### 4. Configurar PostgreSQL
-
-#### 4.1 Crear la Base de Datos
 
 Conéctate a PostgreSQL como superusuario:
 
@@ -90,9 +76,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO usuario_djan
 \q
 ```
 
-#### 4.2 Configurar Django
-
-Edita el archivo `usuario_project/settings.py` y verifica que la configuración de la base de datos sea:
+Configura la base de datos en `usuario_project/settings.py`:
 
 ```python
 DATABASES = {
@@ -107,36 +91,24 @@ DATABASES = {
 }
 ```
 
-**⚠️ Importante:** Cambia `'password123'` por la contraseña que hayas configurado.
+Nota: Cambia `'password123'` por la contraseña que configuraste.
 
-### 5. Aplicar Migraciones
-
-Aplica las migraciones:
+### 5. Aplicar migraciones
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-## ▶️ Ejecutar el Proyecto
-
-### 1. Iniciar el Servidor de Desarrollo
+## Ejecutar el proyecto
 
 ```bash
 python manage.py runserver
 ```
 
-### 2. Acceder a la Aplicación
+Abre el navegador en: http://127.0.0.1:8000/
 
-Abre tu navegador y ve a:
-
-```
-http://127.0.0.1:8000/
-```
-
-Deberías ver el formulario de registro de usuario.
-
-## 📁 Estructura del Proyecto
+## Estructura del proyecto
 
 ```
 usuario_project/
@@ -169,61 +141,44 @@ usuario_project/
             └── formulario.html
 ```
 
-## 🧪 Verificar que Funciona
+## Verificación
 
-### 1. Probar el Formulario
+### Probar el formulario
 
-1. Abre `http://127.0.0.1:8000/`
+1. Abre http://127.0.0.1:8000/
 2. Ingresa un nombre de usuario
 3. Haz clic en "Guardar"
-4. El formulario se recargará (esto indica que el usuario se guardó)
+4. El formulario se recargará indicando que el usuario se guardó
 
-### 2. Verificar en la Base de Datos
-
-Conéctate a PostgreSQL:
+### Verificar en la base de datos
 
 ```bash
 psql -U usuario_django -d usuarios_db
 ```
 
-Ejecuta:
-
 ```sql
 SELECT * FROM usuarios_usuario;
 ```
 
-Deberías ver los usuarios que has registrado.
+## Solución de problemas
 
-## 🐛 Solución de Problemas
+- Error de conexión a PostgreSQL: Verifica que el servicio esté corriendo
+- Error de migraciones: Ejecuta `python manage.py makemigrations` y `python manage.py migrate`
+- Template no encontrado: Verifica la estructura de carpetas `templates/usuarios/`
+- Permiso denegado al esquema public: Ejecuta los comandos GRANT del paso 4
 
-Problemas frecuentes:
+## Evidencias
 
-- **Error de conexión a PostgreSQL** → Verifica que el servicio esté corriendo
-- **Error de migraciones** → Ejecuta `python manage.py makemigrations` y `python manage.py migrate`
-- **Template no encontrado** → Verifica la estructura de carpetas `templates/usuarios/`
-- **Permiso denegado al esquema public** → Ejecuta los comandos GRANT del paso 4.1
+Capturas de pantalla en la carpeta `screenshots/`:
+- `formulario.png` - Formulario funcionando
+- `base_datos.png` - Consulta SQL mostrando usuarios guardados
 
-## 📸 Evidencias
-
-El proyecto incluye capturas de pantalla en la carpeta `screenshots/`:
-
-- `formulario.png` - Formulario funcionando en el navegador
-- `base_datos.png` - Consulta SQL mostrando los usuarios guardados
-
-## 👤 Autor
+## Autor
 
 [Tu Nombre]
 
-## 📄 Licencia
+## Nota
 
-Este proyecto es parte de una tarea académica.
+Este proyecto fue desarrollado como parte de una tarea académica sobre arquitectura de software.
 
-## 🙏 Agradecimientos
-
-- Django Documentation
-- PostgreSQL Documentation
-- Comunidad de desarrolladores Python
-
----
-
-**Nota:** Este proyecto fue desarrollado como parte de una tarea académica sobre arquitectura de software.
+**Nota sobre la documentación:** Este README fue organizado y estructurado con ayuda de IA para facilitar su lectura y comprensión.
